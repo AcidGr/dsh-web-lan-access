@@ -10,7 +10,9 @@
 
 | dsh | 插件 | 说明 |
 |---|---|---|
-| **0.3.0-rc.4** | **1.4.x** | 当前版本，已验证兼容 |
+| **0.4.0-alpha.1** | **1.4.x** | 当前版本，已验证兼容 |
+| 0.3.0-rc.5 | 1.4.x | 已端到端验证 |
+| 0.3.0-rc.4 | 1.4.x | 已端到端验证 |
 | 0.3.0-rc.1 | 1.4.x | 已端到端验证 |
 | 0.2.2-rc.x | 1.4.x | 已端到端验证 |
 | 0.2.1-rc.x | 1.4.x | 已端到端验证 |
@@ -183,7 +185,7 @@ curl -s -o /dev/null -w '%{http_code}\n' -H "Host: evil.example:3080" http://127
 node --test        # 9 项测试，除已链接的 dsh 包外无其他依赖
 ```
 
-`lib/webserver.js` 需要能从包根解析到 `@deepseek-ai/dsh-host-webserver`。在 profile 外开发时链接一次：
+`@deepseek-ai/dsh-host-webserver` 是必需的 peer dependency，因为 `lib/webserver.js` 要继承当前 DSH 的 webserver。安装到 profile 时会一并解析该 peer dependency。在 profile 外开发时，链接匹配版本的 DSH 包一次：
 
 ```sh
 mkdir -p node_modules/@deepseek-ai
