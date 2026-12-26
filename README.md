@@ -11,7 +11,9 @@ Bind every interface with one command, reach the GUI from a LAN IP, a Tailscale 
 
 | dsh | plugin | notes |
 |---|---|---|
-| **0.3.0-rc.4** | **1.4.x** | current; verified |
+| **0.4.0-alpha.1** | **1.4.x** | current; verified |
+| 0.3.0-rc.5 | 1.4.x | verified end to end |
+| 0.3.0-rc.4 | 1.4.x | verified end to end |
 | 0.3.0-rc.1 | 1.4.x | verified end to end |
 | 0.2.2-rc.x | 1.4.x | verified end to end |
 | 0.2.1-rc.x | 1.4.x | verified end to end |
@@ -184,7 +186,7 @@ Because this plugin depends on the webserver's schema and URL-building internals
 node --test        # 9 tests, no dependencies beyond the linked dsh packages
 ```
 
-`lib/webserver.js` needs `@deepseek-ai/dsh-host-webserver` resolvable from the package root. When developing outside a profile, link it once:
+`@deepseek-ai/dsh-host-webserver` is a required peer dependency because `lib/webserver.js` subclasses the active DSH webserver. A profile install resolves the peer alongside this plugin. When developing outside a profile, link the matching DSH package once:
 
 ```sh
 mkdir -p node_modules/@deepseek-ai

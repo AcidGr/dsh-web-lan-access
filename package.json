@@ -20,6 +20,9 @@
   "engines": {
     "node": ">=20.0.0"
   },
+  "peerDependencies": {
+    "@deepseek-ai/dsh-host-webserver": "0.2.1-rc.1 || 0.2.1-rc.2 || 0.2.2-rc.1 || 0.2.2-rc.3 || 0.2.2-rc.5 || 0.3.0-rc.1 || 0.3.0-rc.4 || 0.3.0-rc.5 || 0.4.0-alpha.1"
+  },
   "dsh": {
     "bundle": {
       "patch": "./cordis.patch.yml"
@@ -50,7 +53,9 @@
         "0.2.2-rc.3": "compatible",
         "0.2.2-rc.5": "compatible",
         "0.3.0-rc.1": "compatible",
-        "0.3.0-rc.4": "compatible"
+        "0.3.0-rc.4": "compatible",
+        "0.3.0-rc.5": "compatible",
+        "0.4.0-alpha.1": "compatible"
       }
     }
   },
